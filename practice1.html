@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Form Data Table</title>
+
+    <style>
+      table {
+        border-collapse: collapse;
+        width: 80%;
+        margin-top: 20px;
+      }
+
+      table,
+      th,
+      td {
+        border: 1px solid black;
+        padding: 10px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <h2>Student Registration Form</h2>
+
+    <form id="myForm">
+      <!-- Name -->
+      <label>Name:</label>
+      <input type="text" id="name" required />
+      <br /><br />
+
+      <!-- Email -->
+      <label>Email:</label>
+      <input type="email" id="email" required />
+      <br /><br />
+
+      <!-- Gender -->
+      <label>Gender:</label>
+
+      <input type="radio" name="gender" value="Male" /> Male
+      <input type="radio" name="gender" value="Female" /> Female
+
+      <br /><br />
+
+      <!-- Language -->
+      <label>Language:</label>
+
+      <input type="checkbox" class="lang" value="Hindi" /> Hindi
+      <input type="checkbox" class="lang" value="English" /> English
+
+      <br /><br />
+
+      <!-- State -->
+      <label>State:</label>
+
+      <select id="state">
+        <option>Bihar</option>
+        <option>UP</option>
+        <option>MP</option>
+        <option>Maharashtra</option>
+      </select>
+
+      <br /><br />
+
+      <!-- Description -->
+      <label>Description:</label>
+      <textarea id="description"></textarea>
+
+      <br /><br />
+
+      <button type="submit">Submit</button>
+    </form>
+
+    <!-- Table -->
+    <table id="dataTable">
+      <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Gender</th>
+        <th>Language</th>
+        <th>State</th>
+        <th>Description</th>
+      </tr>
+
+      <tbody></tbody>
+    </table>
+
+    <script>
+      const form = document.getElementById("myForm");
+      const tableBody = document.querySelector("#dataTable tbody");
+
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        // Name
+        const name = document.getElementById("name").value;
+
+        // Email
+        const email = document.getElementById("email").value;
+
+        // Gender
+        const gender =
+          document.querySelector('input[name="gender"]:checked')?.value || "";
+
+        // Languages
+        const languages = [];
+        const langCheckboxes = document.querySelectorAll(".lang");
+
+        langCheckboxes.forEach((checkbox) => {
+          if (checkbox.checked) {
+            languages.push(checkbox.value);
+          }
+        });
+
+        // State
+        const state = document.getElementById("state").value;
+
+        // Description
+        const description = document.getElementById("description").value;
+
+        // Create new row
+        const row = `
+        <tr>
+          <td>${name}</td>
+          <td>${email}</td>
+          <td>${gender}</td>
+          <td>${languages.join(", ")}</td>
+          <td>${state}</td>
+          <td>${description}</td>
+        </tr>
+      `;
+
+        // Add row to table
+        tableBody.innerHTML += row;
+
+        // Reset form
+        form.reset();
+      });
+    </script>
+  </body>
+</html>
